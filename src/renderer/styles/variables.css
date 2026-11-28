@@ -1,0 +1,127 @@
+/**
+ * UniDesk - Design Tokens & Custom CSS Variables
+ * Pure Vanilla CSS - Light and Dark Theme System
+ */
+
+:root {
+  /* Common Brand & Status Accents */
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-active: #4338ca;
+  --accent-light: #818cf8;
+  --accent-subtle: rgba(99, 102, 241, 0.12);
+  --accent-border: rgba(99, 102, 241, 0.28);
+  --accent-glow: rgba(99, 102, 241, 0.35);
+
+  --success: #10b981;
+  --success-subtle: rgba(16, 185, 129, 0.12);
+  --warning: #f59e0b;
+  --warning-subtle: rgba(245, 158, 11, 0.12);
+  --danger: #ef4444;
+  --danger-subtle: rgba(239, 68, 68, 0.12);
+  --info: #0284c7;
+  --info-subtle: rgba(2, 132, 199, 0.12);
+
+  /* Layout Dimensions */
+  --sidebar-width: 256px;
+  --header-height: 60px;
+
+  /* Typography Scale */
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.844rem;    /* 13.5px */
+  --text-base: 0.938rem;  /* 15px */
+  --text-md: 1.063rem;    /* 17px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.5rem;      /* 24px */
+  --text-2xl: 1.875rem;   /* 30px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* =========================================================
+   DARK THEME (Default)
+   ========================================================= */
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --bg-primary: #0b0f19;       /* App root background */
+  --bg-secondary: #111827;     /* Sidebar & Panels */
+  --bg-tertiary: #162032;      /* Top header & secondary bars */
+  --bg-card: #182234;          /* Surface cards */
+  --bg-card-hover: #1f2c42;    /* Card hover state */
+  --bg-input: #0f172a;         /* Form inputs */
+  --bg-active: rgba(99, 102, 241, 0.16);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverted: #0f172a;
+
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --border-focus: #6366f1;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px 0 rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+
+  --scrollbar-track: #0b0f19;
+  --scrollbar-thumb: #334155;
+  --scrollbar-thumb-hover: #475569;
+}
+
+/* =========================================================
+   LIGHT THEME
+   ========================================================= */
+:root[data-theme="light"] {
+  --bg-primary: #f8fafc;       /* App root background */
+  --bg-secondary: #ffffff;     /* Sidebar & Panels */
+  --bg-tertiary: #f1f5f9;      /* Top header */
+  --bg-card: #ffffff;          /* Surface cards */
+  --bg-card-hover: #f8fafc;    /* Card hover state */
+  --bg-input: #f8fafc;         /* Form inputs */
+  --bg-active: rgba(99, 102, 241, 0.1);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-inverted: #ffffff;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #6366f1;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px 0 rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}

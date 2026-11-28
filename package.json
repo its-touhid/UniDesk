@@ -1,0 +1,74 @@
+{
+  "name": "unidesk",
+  "version": "1.0.0",
+  "description": "Offline University Student Desktop Workspace",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dmg --arm64",
+    "build:all": "electron-builder -m",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [
+    "electron",
+    "offline",
+    "university",
+    "student",
+    "desktop-app",
+    "vanilla-js"
+  ],
+  "author": "UniDesk Architecture Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.unidesk.desktop",
+    "productName": "UniDesk",
+    "copyright": "Copyright © 2026 UniDesk Project",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "identity": null,
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "UniDesk Installer",
+      "icon": "assets/icon.png",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  }
+}

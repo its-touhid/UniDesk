@@ -1,8 +1,6 @@
 # UniDesk — Offline University Student Desktop Workspace
 
-> **Day 1 Milestone: Foundational Architecture, UI Shell, Local Persistence & macOS .dmg Build**
-
-UniDesk is an offline-first desktop productivity application engineered specifically for university students. Built with **Electron**, **pure HTML5**, **pure Vanilla CSS** (no Tailwind, no Bootstrap), and **pure Vanilla JavaScript (ES6+)**, UniDesk prioritizes security, speed, and privacy with zero reliance on cloud APIs or external CSS/JS frameworks.
+UniDesk is an offline-first desktop productivity application engineered for university students (configured for **BAUST — Department of Computer Science & Engineering**). Built strictly with **Electron**, **pure HTML5**, **pure Vanilla CSS** (no Tailwind, no Bootstrap), and **pure Vanilla JavaScript (ES6+)**, UniDesk prioritizes security, speed, and privacy with zero reliance on cloud APIs or external CSS/JS frameworks.
 
 ---
 
@@ -11,25 +9,51 @@ UniDesk is an offline-first desktop productivity application engineered specific
 1. **Strictly Pure Vanilla Frontend**
    - Zero CSS frameworks (no Tailwind, Bootstrap, Sass).
    - Zero JavaScript frameworks (no React, Vue, Svelte, Angular).
-   - Lightweight, responsive layout powered by pure CSS Flexbox, Grid, and Custom Properties (CSS variables).
+   - Responsive layout powered by pure CSS Flexbox, Grid, and Custom Properties (CSS variables).
    - Client-side Single Page Application (SPA) routing powered by a custom vanilla hash router (`router.js`).
 2. **Zero Native C++ Database Modules**
-   - No `sqlite3`, `better-sqlite3`, or node-gyp bindings that complicate cross-compilation.
-   - Offline data persistence is powered entirely by Node.js's built-in `fs` module, reading and writing to an atomic `database.json` store located in Electron's standard user data directory (`app.getPath('userData')`).
+   - No `sqlite3`, `better-sqlite3`, or native node-gyp bindings.
+   - Offline data persistence uses Node.js's built-in `fs` module with atomic file replacement (`database.json.tmp` → `database.json`) in `app.getPath('userData')`.
 3. **Hardened Security Architecture**
-   - `contextIsolation: true`
-   - `nodeIntegration: false`
-   - `sandbox: true`
-   - Strict Content Security Policy (CSP) blocking unauthorized remote scripts and inline code execution.
-   - Clean IPC communication bridging Main and Renderer processes via Electron's `contextBridge`.
-4. **macOS Apple Silicon (.dmg) Packaging**
-   - Production packaging configured via `electron-builder`.
-   - Supports Apple Silicon (`arm64`).
-   - Configured with `"identity": null` under `mac` so unsigned local development builds succeed cleanly without requiring an Apple Developer Certificate.
+   - `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`
+   - Strict Content Security Policy (CSP) in `index.html`
+   - Minimal async IPC bridge via Electron `contextBridge`
 
 ---
 
-## 📁 Complete File Tree
+## ✨ Implemented Features
+
+### 1. Student Dashboard
+- Personalized academic profile header (**MD. TOUHID ISLAM** • `0802520205101021` • CSE 21st Batch • Level-2, Term-I).
+- Live summary of running credits (`20.25 cr`), assignment status (`0 pending — all submitted`), cumulative CGPA (`2.84`), and remaining monthly pocket money (`৳6,000` budget).
+- Automatic snapshot of today's scheduled classes from the weekly routine.
+- Persistent Student Scratchpad synced directly to `database.json`.
+
+### 2. Academics & Performance
+- **Weekly Class Routine (Summer 2026, Section A)**: Full Sunday–Thursday grid covering Periods 1–9, the `10:50 - 11:30` break, room allocations, and multi-period sessional lab blocks.
+- **Running Courses & Assessment Entry**:
+  - **5 Theory Courses** (`CHEM 2133`, `CSE 2101`, `CSE 2103`, `CSE 2105`, `MATH 2145`) with persistent inputs for **CT 1, CT 2, CT 3**, and **Midterm Exam**, plus automatic Best-2 CT average calculation.
+  - **4 Sessional Courses** (`CSE 2100`, `CSE 2102`, `CSE 2104`, `CSE 2108`) designated as continuous lab/project evaluation (no CT/Midterm entry required).
+- **8-Semester GPA & CGPA Progression**:
+  - Official results for **Semester 1 (Summer 2025 — GPA 2.63)** and **Semester 2 (Winter 2026 — GPA 3.05, Cumulative CGPA 2.84, 33.50 Earned Credits)** including consolidated RIB exam records.
+  - **Semester 3 (Running)** and **Semesters 4–8 (Upcoming)** interactive target GPA simulator calculating projected 8-semester CGPA.
+  - Referred/Backlog tracker highlighting `MATH 1141` and `MATH 1243`.
+
+### 3. Campus Life & Student Ledger
+- **Monthly Allowance & Hall Ledger (`৳12,000 BDT`)**:
+  - Fixed breakdown of `৳6,000` Varsity Hall Fee (with Paid/Pending toggle) and `৳6,000` Pocket Money.
+  - Interactive pocket money expense logger with category tags, remaining balance progress bar, and instant local persistence.
+- **BAUST Clubs & Societies Directory**:
+  - Categorized directory across *Technical & Engineering*, *Business & Career*, and *Language, Debate & Culture*, with category filters and interactive membership toggles.
+
+### 4. Upcoming Modules (Future Scope)
+- **Study Hub**: Spaced repetition flashcards and offline Markdown lecture notes.
+- **Desktop Tools**: Scientific calculator, base converter (Binary/Octal/Hex), and formula sheets.
+- **Focus Mode**: Pomodoro timer with Web Audio API ambient soundscapes.
+
+---
+
+## 📁 Project File Tree
 
 ```
 UniDesk/
@@ -69,94 +93,7 @@ UniDesk/
 
 ---
 
-## 🗄️ Local Persistence Architecture (`storage.js`)
-
-All application state is stored locally inside `database.json` at:
-- **macOS**: `~/Library/Application Support/unidesk/database.json`
-- **Linux**: `~/.config/unidesk/database.json`
-- **Windows**: `%APPDATA%\unidesk\database.json`
-
-### Atomic Write Protocol
-To prevent data corruption if the application exits mid-write, `storage.js` uses an atomic file replacement strategy:
-1. Data is serialized with a 2-space indentation format.
-2. The payload is written to a temporary file (`database.json.tmp`).
-3. An atomic rename (`fs.renameSync`) replaces `database.json`.
-4. If invalid or corrupt JSON is detected during startup, an automatic timestamped backup is generated (`database.backup.[timestamp].json`) before restoring default schema keys.
-
-### Default Database Schema
-```json
-{
-  "appVersion": "1.0.0",
-  "initializedAt": "2026-11-14T12:00:00.000Z",
-  "lastModified": "2026-11-14T12:00:00.000Z",
-  "settings": {
-    "theme": "dark",
-    "studentName": "Alex Rivera",
-    "university": "State Polytechnic Institute",
-    "major": "Computer Science & Engineering",
-    "semester": "Fall 2026",
-    "targetGPA": 3.85
-  },
-  "courses": [
-    {
-      "id": "course-101",
-      "code": "CS 301",
-      "name": "Operating Systems & Architecture",
-      "instructor": "Dr. Evelyn Hayes",
-      "credits": 4,
-      "color": "#6366f1",
-      "room": "Hall B, Rm 302",
-      "schedule": "Mon, Wed 10:00 - 11:30 AM"
-    }
-  ],
-  "assignments": [],
-  "notes": [],
-  "flashcardDecks": [],
-  "pomodoro": {
-    "completedSessions": 0,
-    "totalFocusMinutes": 0
-  },
-  "budget": {
-    "currency": "$",
-    "monthlyBudget": 650,
-    "transactions": []
-  },
-  "quickNotes": "Welcome to UniDesk! All local updates persist instantly."
-}
-```
-
----
-
-## 🎨 Design System & Theme Engine
-
-UniDesk features a high-performance theme system powered entirely by CSS custom properties defined in `styles/variables.css`.
-
-- **Dark Theme (Default)**: Deep slate backgrounds (`#0b0f19`, `#111827`, `#182234`) with soft indigo accents (`#6366f1`) optimized for late-night study sessions.
-- **Light Theme**: Crisp off-white backgrounds (`#f8fafc`, `#ffffff`) with high contrast text for bright lecture halls.
-- **Persistence**: Theme choice persists across restarts via both `localStorage` (instant synchronous CSS paint) and `database.json` (backend state consistency).
-
----
-
-## 🗺️ 7-Day Course Project Roadmap
-
-| Day | Milestone | Status | Key Deliverables |
-| :--- | :--- | :---: | :--- |
-| **Day 1** | **Foundational Architecture & UI Shell** | **Completed** | Secure Electron main/preload/renderer, pure CSS shell, dark/light toggle, atomic `fs` storage, macOS `.dmg` config |
-| **Day 2** | **Academics & Timetable Planner** | Upcoming | Course CRUD, weekly interactive schedule grid, GPA simulator |
-| **Day 3** | **Study Hub & Spaced Repetition** | Upcoming | Leitner/SM-2 flashcards, 3D flip card review, offline Markdown editor |
-| **Day 4** | **Desktop Student Utilities** | Upcoming | Scientific calculator, formula cheatsheet, unit & base converter |
-| **Day 5** | **Focus Mode & Soundscape** | Upcoming | Pomodoro intervals, Web Audio API procedural soundscape (rain, white noise) |
-| **Day 6** | **Campus Life & Ledger** | Upcoming | Monthly budget tracker, student club directory, campus event calendar |
-| **Day 7** | **Final Polish, Shortcuts & Packaging** | Upcoming | Global shortcuts (Cmd/Ctrl+K), keyboard navigation, production `.dmg` audit |
-
----
-
 ## 🚀 Getting Started
-
-### Prerequisites
-- Node.js (v18.0.0 or later recommended; tested on v24)
-- npm (v9.0.0 or later)
-- macOS (for Apple Silicon `.dmg` builds)
 
 ### 1. Install Dependencies
 ```bash
@@ -169,22 +106,7 @@ npm start
 ```
 
 ### 3. Build macOS Apple Silicon (.dmg)
-To generate the production installer without code-signing friction:
 ```bash
 npm run build:mac
 ```
-The resulting package will be placed inside `dist/`:
-- `dist/UniDesk-1.0.0-arm64.dmg`
-- `dist/mac-arm64/UniDesk.app`
-
----
-
-## 🛡️ Security Audit Checklist
-
-- [x] `contextIsolation: true` enforced on `BrowserWindow`
-- [x] `nodeIntegration: false` enforced on `BrowserWindow`
-- [x] `sandbox: true` enabled
-- [x] `contextBridge` selectively exposes minimal async functions
-- [x] CSP header set in `index.html`
-- [x] Zero `eval()` or untrusted string-to-code compilation
-- [x] Atomic writes prevent file corruption on unexpected power loss
+Output is generated inside `dist/UniDesk-1.0.0-arm64.dmg` with unsigned local packaging (`"identity": null`).
